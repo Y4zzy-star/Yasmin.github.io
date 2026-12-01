@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Nook</title>
+  <!-- External CSS file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Study Nook</h1>
+  <p class="subtitle">A cozy corner to focus, one task at a time.</p>
+
+  <!-- Structure 1: Tabs -->
+  <nav>
+    <button type="button" id="timer-tab" class="tab active">Timer</button>
+    <button type="button" id="tasks-tab" class="tab">Tasks</button>
+  </nav>
+
+  <!-- Timer section -->
+  <section id="timer-section" class="card">
+    <!-- Structure 2: Selection (dropdown) -->
+    <label for="duration">Choose a length:</label>
+    <select id="duration">
+      <option value="25">Focus (25 minutes)</option>
+      <option value="5">Short break (5 minutes)</option>
+      <option value="15">Long break (15 minutes)</option>
+    </select>
+
+    <div id="ring">
+      <p id="time">25:00</p>
+    </div>
+
+    <!-- Structure 3: Buttons -->
+    <button type="button" id="start-button" class="primary">Start</button>
+    <button type="button" id="reset-button">Reset</button>
+
+    <p id="timer-message">Ready when you are.</p>
+  </section>
+
+  <!-- Tasks section (hidden at first) -->
+  <section id="tasks-section" class="card hidden">
+    <!-- Structure 4: Text entry (form) -->
+    <form id="task-form">
+      <label for="task-input">New task:</label>
+      <div class="input-row">
+        <input type="text" id="task-input" placeholder="Example: Read chapter 3">
+        <button type="submit" class="primary">Add</button>
+      </div>
+    </form>
+
+    <p id="task-message">Click a task to mark it as done.</p>
+
+    <!-- Structure 5: Clickable list items (added by JavaScript) -->
+    <ul id="task-list"></ul>
+
+    <p id="task-count"></p>
+    <button type="button" id="clear-button">Clear finished tasks</button>
+  </section>
+
+  <!-- External JavaScript file -->
+  <script src="script.js"></script>
+</body>
+</html>

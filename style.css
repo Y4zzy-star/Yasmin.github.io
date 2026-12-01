@@ -1,0 +1,199 @@
+/* ---------- Colors (change these to restyle the whole page) ---------- */
+:root {
+  --paper: #fffaf2;
+  --ink: #3d2f2a;
+  --soft-ink: #75625a;
+  --accent: #a8492f;
+  --accent-light: #f6dfd3;
+  --line: #ead9c8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ---------- Page ---------- */
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 40px 16px;
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+  text-align: center;
+  color: var(--ink);
+  background: linear-gradient(160deg, #f7e6d4, #e9c7b4 55%, #c9cdb5);
+}
+
+h1 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 44px;
+  font-style: italic;
+}
+
+.subtitle {
+  margin: 6px 0 24px;
+  color: var(--ink);
+}
+
+/* ---------- Tabs ---------- */
+nav {
+  display: inline-flex;
+  gap: 4px;
+  padding: 5px;
+  background-color: var(--paper);
+  border-radius: 40px;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  max-width: 440px;
+  margin: 20px auto 0;
+  padding: 32px 24px;
+  background-color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: 0 16px 40px rgba(90, 50, 30, 0.18);
+  animation: fade-in 0.4s ease;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Buttons and inputs ---------- */
+button,
+input,
+select {
+  padding: 11px 20px;
+  font: inherit;
+  color: var(--ink);
+  background-color: white;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+}
+
+button {
+  cursor: pointer;
+  transition: transform 0.15s, background-color 0.2s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  background-color: var(--accent-light);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+li:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.primary,
+.tab.active,
+.primary:hover,
+.tab.active:hover {
+  color: white;
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.tab {
+  border-color: transparent;
+  background-color: transparent;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--soft-ink);
+}
+
+/* ---------- Timer ring ---------- */
+#ring {
+  --progress: 0%; /* updated by JavaScript */
+  display: grid;
+  place-items: center;
+  width: 240px;
+  height: 240px;
+  margin: 28px auto;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent) var(--progress), var(--accent-light) 0);
+}
+
+/* The inner circle that turns the disc into a ring */
+#time {
+  display: grid;
+  place-items: center;
+  width: 214px;
+  height: 214px;
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 58px;
+  background-color: var(--paper);
+  border-radius: 50%;
+}
+
+#timer-message,
+#task-message,
+#task-count {
+  font-size: 14px;
+  color: var(--soft-ink);
+}
+
+/* ---------- Tasks ---------- */
+.input-row {
+  display: flex;
+  gap: 8px;
+}
+
+#task-input {
+  flex: 1;
+  min-width: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+li {
+  margin: 10px 0;
+  padding: 14px 16px;
+  background-color: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  transition: transform 0.15s;
+}
+
+/* Circle in front of each task */
+li::before {
+  content: "○";
+  margin-right: 10px;
+  color: var(--accent);
+}
+
+li:hover {
+  transform: translateX(4px);
+}
+
+li.done {
+  text-decoration: line-through;
+  color: var(--soft-ink);
+  background-color: var(--accent-light);
+}
+
+li.done::before {
+  content: "●";
+}
+
+/* Used to hide a section */
+.hidden {
+  display: none;
+}
